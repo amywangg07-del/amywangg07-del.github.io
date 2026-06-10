@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌴 PHUKET 2026 · 普吉島旅遊計畫</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g900: #1b4332;
+      --g800: #2d6a4f;
+      --g700: #40916c;
+      --g600: #52b788;
+      --g400: #74c69d;
+      --g200: #b7e4c7;
+      --g100: #d8f3dc;
+      --g50:  #f0fdf4;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --muted: #555;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--g800);
+      height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    }
+    nav .brand { color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: 1.5px; }
+    nav ul { list-style: none; display: flex; gap: 1.6rem; }
+    nav ul a { color: var(--g200); text-decoration: none; font-size: .82rem; font-weight: 500; transition: color .2s; }
+    nav ul a:hover { color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 92vh; min-height: 520px;
+      background: url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      display: flex; align-items: flex-end;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(27,67,50,.9) 0%, rgba(27,67,50,.35) 55%, transparent 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      padding: 0 4rem 4rem;
+      color: #fff;
+    }
+    .hero-inner .pre { font-size: .8rem; letter-spacing: 4px; text-transform: uppercase; color: var(--g200); margin-bottom: .6rem; }
+    .hero-inner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1;
+      margin-bottom: .8rem;
+    }
+    .hero-inner .meta { display: flex; gap: 2rem; flex-wrap: wrap; color: var(--g100); font-size: .95rem; }
+    .hero-inner .meta span { display: flex; align-items: center; gap: .4rem; }
+
+    /* ── SUMMARY STRIP ── */
+    .strip {
+      background: var(--g900);
+      display: flex; flex-wrap: wrap; gap: 0;
+    }
+    .strip-item {
+      flex: 1; min-width: 180px;
+      padding: 1.2rem 2rem;
+      border-right: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; gap: .9rem;
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-icon { font-size: 1.6rem; }
+    .strip-label { font-size: .7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--g400); }
+    .strip-val { font-size: .95rem; font-weight: 700; color: #fff; }
+
+    /* ── ALERT ── */
+    .alert-bar {
+      background: #fffbeb; border-left: 4px solid #f59e0b;
+      margin: 1.8rem 3.5rem;
+      padding: 1rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .alert-bar .ico { font-size: 1.5rem; padding-top: .1rem; }
+    .alert-bar strong { color: #92400e; display: block; margin-bottom: .2rem; }
+    .alert-bar p { font-size: .88rem; color: #78350f; }
+
+    /* ── SECTIONS ── */
+    .sec { padding: 3.5rem 3.5rem; }
+    .sec-alt { background: var(--g50); }
+
+    .sec-title {
+      display: flex; align-items: center; gap: 1.2rem;
+      margin-bottom: 2.2rem;
+    }
+    .sec-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; color: var(--g900);
+      white-space: nowrap;
+    }
+    .sec-title .rule { flex: 1; height: 1px; background: linear-gradient(to right, var(--g400), transparent); }
+
+    /* ── FLIGHTS ── */
+    .flight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    .fcard {
+      background: #fff; border-radius: 18px;
+      border: 1px solid var(--g100);
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      overflow: hidden;
+    }
+    .fcard-head {
+      padding: 1.1rem 1.6rem;
+      background: var(--g800);
+      display: flex; justify-content: space-between; align-items: center;
+      color: #fff;
+    }
+    .fcard-head .dir { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--g200); }
+    .fcard-head .fdate { font-size: 1.05rem; font-weight: 700; margin-top: .15rem; }
+    .fcard-head .ico { font-size: 2rem; }
+
+    .fcard-body { padding: 1.5rem 1.6rem; }
+    .seg-label { font-size: .68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--g600); font-weight: 600; margin-bottom: .5rem; }
+
+    .flight-row {
+      display: flex; align-items: center; gap: 0;
+      margin-bottom: .3rem;
+    }
+    .ep { text-align: center; min-width: 70px; }
+    .ep .t { font-size: 1.55rem; font-weight: 700; color: var(--g900); line-height: 1; }
+    .ep .c { font-size: .75rem; color: var(--muted); margin-top: .1rem; }
+
+    .mid {
+      flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 .75rem;
+    }
+    .mid .fn { font-size: .72rem; font-weight: 600; color: var(--g700); margin-bottom: .2rem; }
+    .mid .line {
+      width: 100%; display: flex; align-items: center; gap: .2rem;
+    }
+    .mid .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--g500, var(--g600)); }
+    .mid .dash { flex: 1; border-top: 1px dashed var(--g400); }
+    .mid .plane-ico { font-size: .9rem; }
+    .mid .al { font-size: .68rem; color: #999; margin-top: .2rem; }
+
+    .layover {
+      background: var(--g100); color: var(--g800);
+      text-align: center; padding: .4rem; margin: .8rem 0;
+      border-radius: 7px; font-size: .78rem; font-weight: 500;
+    }
+
+    .bag-row {
+      background: var(--g50); border-top: 1px solid var(--g100);
+      padding: .7rem 1.6rem;
+      display: flex; gap: 1.2rem; flex-wrap: wrap;
+    }
+    .bag-row span { font-size: .78rem; color: var(--g800); display: flex; align-items: center; gap: .4rem; }
+
+    /* ── ACCOMMODATION ── */
+    .hotel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    .hcard {
+      background: #fff; border-radius: 18px;
+      border: 1px solid var(--g100);
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      overflow: hidden;
+    }
+    .himg {
+      height: 210px; background: center/cover no-repeat;
+      position: relative;
+    }
+    .nights-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--g800); color: #fff;
+      padding: .25rem .85rem; border-radius: 20px;
+      font-size: .75rem; font-weight: 600;
+    }
+    .hbody { padding: 1.4rem 1.6rem; }
+    .hname { font-size: 1.15rem; font-weight: 700; color: var(--g900); margin-bottom: .35rem; }
+    .hloc { font-size: .82rem; color: var(--muted); margin-bottom: .75rem; }
+    .hdesc { font-size: .82rem; color: var(--muted); line-height: 1.55; margin-bottom: .85rem; }
+    .hdate-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--g100); color: var(--g800);
+      padding: .35rem .85rem; border-radius: 20px;
+      font-size: .78rem; font-weight: 500;
+    }
+
+    /* ── DAY CARDS ── */
+    .days { display: flex; flex-direction: column; gap: 2.2rem; }
+
+    .dcard {
+      display: grid; grid-template-columns: 270px 1fr;
+      background: #fff; border-radius: 20px;
+      border: 1px solid var(--g100);
+      box-shadow: 0 4px 22px rgba(0,0,0,.07);
+      overflow: hidden;
+    }
+    .dimg {
+      background: center/cover no-repeat;
+      position: relative; min-height: 300px;
+    }
+    .dimg-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(27,67,50,.7) 0%, transparent 45%, rgba(27,67,50,.6) 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.5rem;
+      color: #fff;
+    }
+    .dnum { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; line-height: 1; }
+    .ddate { font-size: .82rem; color: var(--g200); }
+    .dtheme {
+      background: rgba(255,255,255,.15);
+      backdrop-filter: blur(4px);
+      border-radius: 8px; padding: .5rem .75rem;
+      font-size: .82rem; font-weight: 500;
+    }
+
+    .dcontent { padding: 1.6rem; overflow: hidden; }
+
+    /* timeline */
+    .tl { list-style: none; }
+    .tl-item { display: flex; gap: .9rem; margin-bottom: 1.1rem; position: relative; }
+    .tl-item:not(:last-child)::before {
+      content: ''; position: absolute;
+      left: 65px; top: 26px; bottom: -6px;
+      width: 1px; background: var(--g200);
+    }
+    .tl-time { min-width: 55px; font-size: .72rem; color: var(--g700); font-weight: 600; padding-top: .5rem; text-align: right; flex-shrink: 0; }
+    .tl-dot {
+      width: 18px; height: 18px; min-width: 18px;
+      border-radius: 50%; background: var(--g500, var(--g600));
+      border: 3px solid var(--g100); margin-top: .45rem; flex-shrink: 0;
+    }
+    .tl-dot.hi { background: var(--g800); border-color: var(--g400); }
+    .tl-text strong { display: block; font-size: .92rem; color: var(--g900); margin-bottom: .15rem; }
+    .tl-text p { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+    /* meals */
+    .meal-block { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px dashed var(--g200); }
+    .meal-block h4 { font-size: .72rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--g600); margin-bottom: .75rem; }
+    .mlist { display: flex; flex-direction: column; gap: .5rem; }
+    .mitem {
+      background: var(--g50); border-left: 3px solid var(--g400);
+      border-radius: 0 10px 10px 0;
+      padding: .65rem 1rem;
+      display: flex; align-items: flex-start; gap: .75rem;
+    }
+    .mitem.confirmed { background: var(--g100); border-left-color: var(--g700); }
+    .mitem .mico { font-size: 1.15rem; flex-shrink: 0; padding-top: .05rem; }
+    .minfo { flex: 1; }
+    .mtype { font-size: .68rem; letter-spacing: 1px; text-transform: uppercase; color: var(--g700); }
+    .mname { font-size: .9rem; font-weight: 600; color: var(--g900); }
+    .mdesc { font-size: .78rem; color: var(--muted); margin-top: .1rem; line-height: 1.45; }
+    .mtag {
+      align-self: center; margin-left: auto; flex-shrink: 0;
+      font-size: .68rem; padding: .15rem .55rem; border-radius: 12px; font-weight: 600;
+    }
+    .tag-th { background: var(--g100); color: var(--g800); }
+    .tag-phuket { background: #e0f2fe; color: #0369a1; }
+    .tag-west { background: #fef9c3; color: #a16207; }
+    .tag-ok { background: var(--g700); color: #fff; }
+
+    /* Google Map */
+    .map-wrap { margin-top: 1.4rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--g100); }
+    .map-cap { padding: .6rem 1rem; background: var(--g50); font-size: .78rem; color: var(--g800); display: flex; align-items: center; gap: .5rem; }
+    .map-wrap iframe { width: 100%; height: 340px; display: block; border: 0; }
+
+    /* ── GRID CARDS (eat / buy) ── */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 1rem;
+    }
+    .ic {
+      background: #fff; border-radius: 14px;
+      padding: 1.2rem; display: flex; gap: .9rem;
+      border: 1px solid var(--g100);
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .ic:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+    .ic .em { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+    .ic .iname { font-size: .92rem; font-weight: 700; color: var(--g900); }
+    .ic .idesc { font-size: .78rem; color: var(--muted); margin-top: .2rem; line-height: 1.45; }
+
+    /* ── TIPS ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.1rem;
+    }
+    .tip {
+      background: #fff; border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      border: 1px solid var(--g100);
+      border-top: 3px solid var(--g600);
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+    .tip h4 { font-size: .9rem; font-weight: 700; color: var(--g800); margin-bottom: .55rem; }
+    .tip ul { padding-left: 1.1rem; }
+    .tip li { font-size: .82rem; color: var(--muted); margin-bottom: .3rem; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--g900); color: var(--g200);
+      text-align: center; padding: 2.5rem;
+    }
+    footer .foot-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #fff; margin-bottom: .4rem; }
+    footer p { font-size: .85rem; }
+    footer .sub { font-size: .75rem; color: var(--g400); margin-top: .35rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .sec { padding: 2.5rem 1.5rem; }
+      .flight-grid, .hotel-grid { grid-template-columns: 1fr; }
+      .dcard { grid-template-columns: 1fr; }
+      .dimg { min-height: 200px; }
+      nav ul { display: none; }
+      .strip-item { padding: 1rem 1.2rem; }
+      .alert-bar { margin: 1.2rem 1.5rem; }
+      .hero-inner { padding: 0 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="brand">🌴 PHUKET 2026</div>
+  <ul>
+    <li><a href="#flights">班機</a></li>
+    <li><a href="#stay">住宿</a></li>
+    <li><a href="#itinerary">行程</a></li>
+    <li><a href="#eat">必吃</a></li>
+    <li><a href="#buy">必買</a></li>
+    <li><a href="#tips">行前叮嚀</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="pre">Thailand · Summer 2026</div>
+    <h1>普吉島<br>Phuket</h1>
+    <div class="meta">
+      <span>📅 7月15日（三）— 7月19日（日）</span>
+      <span>⏱ 5天4夜</span>
+      <span>🌊 海島 · 文化 · 美食</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STRIP ══ -->
+<div class="strip">
+  <div class="strip-item">
+    <div class="strip-icon">✈️</div>
+    <div>
+      <div class="strip-label">航空公司</div>
+      <div class="strip-val">泰航 × 曼谷航空</div>
+    </div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-icon">🏡</div>
+    <div>
+      <div class="strip-label">住宿</div>
+      <div class="strip-val">Airbnb Villa × 2</div>
+    </div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-icon">🗓</div>
+    <div>
+      <div class="strip-label">行程</div>
+      <div class="strip-val">5天4夜</div>
+    </div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-icon">🌤</div>
+    <div>
+      <div class="strip-label">當地氣候</div>
+      <div class="strip-val">夏季・雨季 28–35°C</div>
+    </div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-icon">💱</div>
+    <div>
+      <div class="strip-label">貨幣</div>
+      <div class="strip-val">泰銖（THB）</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ALERT ══ -->
+<div class="alert-bar">
+  <div class="ico">⚠️</div>
+  <div>
+    <strong>🇹🇭 泰國數位入境卡（TDAC）提醒</strong>
+    <p>自 2025 年 5 月起，所有非泰籍人士入境泰國，須在抵達前 <strong>3 日內</strong>線上完成填寫。請務必在出發前完成，切勿遺漏！</p>
+  </div>
+</div>
+
+<!-- ══ FLIGHTS ══ -->
+<section class="sec" id="flights">
+  <div class="sec-title"><h2>✈️ 班機資訊</h2><div class="rule"></div></div>
+  <div class="flight-grid">
+
+    <!-- 去程 -->
+    <div class="fcard">
+      <div class="fcard-head">
+        <div>
+          <div class="dir">去程 Outbound</div>
+          <div class="fdate">7月15日（三）</div>
+        </div>
+        <div class="ico">🛫</div>
+      </div>
+      <div class="fcard-body">
+        <div class="seg-label">第一段</div>
+        <div class="flight-row">
+          <div class="ep"><div class="t">07:55</div><div class="c">🇹🇼 台北 TPE</div></div>
+          <div class="mid">
+            <div class="fn">TG 637</div>
+            <div class="line">
+              <div class="dot"></div><div class="dash"></div>
+              <div class="plane-ico">✈️</div>
+              <div class="dash"></div><div class="dot"></div>
+            </div>
+            <div class="al">泰國國際航空</div>
+          </div>
+          <div class="ep"><div class="t">10:40</div><div class="c">🇹🇭 曼谷 BKK</div></div>
+        </div>
+        <div class="layover">⏱ 轉機等候 1 小時 55 分 ｜ 行李直掛</div>
+        <div class="seg-label">第二段</div>
+        <div class="flight-row">
+          <div class="ep"><div class="t">12:35</div><div class="c">🇹🇭 曼谷 BKK</div></div>
+          <div class="mid">
+            <div class="fn">PG 273</div>
+            <div class="line">
+              <div class="dot"></div><div class="dash"></div>
+              <div class="plane-ico">✈️</div>
+              <div class="dash"></div><div class="dot"></div>
+            </div>
+            <div class="al">曼谷航空</div>
+          </div>
+          <div class="ep"><div class="t">14:05</div><div class="c">🌴 普吉 HKT</div></div>
+        </div>
+      </div>
+      <div class="bag-row">
+        <span>🧳 托運 23 kg × 1</span>
+        <span>💼 手提 7 kg × 1</span>
+      </div>
+    </div>
+
+    <!-- 回程 -->
+    <div class="fcard">
+      <div class="fcard-head" style="background:var(--g900)">
+        <div>
+          <div class="dir">回程 Return</div>
+          <div class="fdate">7月19日（日）</div>
+        </div>
+        <div class="ico">🛬</div>
+      </div>
+      <div class="fcard-body">
+        <div class="seg-label">第一段</div>
+        <div class="flight-row">
+          <div class="ep"><div class="t">13:00</div><div class="c">🌴 普吉 HKT</div></div>
+          <div class="mid">
+            <div class="fn">TG 208</div>
+            <div class="line">
+              <div class="dot"></div><div class="dash"></div>
+              <div class="plane-ico">✈️</div>
+              <div class="dash"></div><div class="dot"></div>
+            </div>
+            <div class="al">泰國國際航空</div>
+          </div>
+          <div class="ep"><div class="t">14:35</div><div class="c">🇹🇭 曼谷 BKK</div></div>
+        </div>
+        <div class="layover">⏱ 轉機等候 2 小時 40 分 ｜ 行李直掛</div>
+        <div class="seg-label">第二段</div>
+        <div class="flight-row">
+          <div class="ep"><div class="t">17:15</div><div class="c">🇹🇭 曼谷 BKK</div></div>
+          <div class="mid">
+            <div class="fn">TG 636</div>
+            <div class="line">
+              <div class="dot"></div><div class="dash"></div>
+              <div class="plane-ico">✈️</div>
+              <div class="dash"></div><div class="dot"></div>
+            </div>
+            <div class="al">泰國國際航空</div>
+          </div>
+          <div class="ep"><div class="t">22:10</div><div class="c">🇹🇼 台北 TPE</div></div>
+        </div>
+      </div>
+      <div class="bag-row">
+        <span>🧳 托運 23 kg × 1</span>
+        <span>💼 手提 7 kg × 1</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ ACCOMMODATION ══ -->
+<section class="sec sec-alt" id="stay">
+  <div class="sec-title"><h2>🏡 住宿安排</h2><div class="rule"></div></div>
+  <div class="hotel-grid">
+
+    <div class="hcard">
+      <div class="himg" style="background-image:url('https://images.unsplash.com/photo-1540202404-1b927e27fa8b?auto=format&fit=crop&w=800&q=80')">
+        <div class="nights-badge">2 Nights</div>
+      </div>
+      <div class="hbody">
+        <div class="hname">🌊 芭東海灘 Villa</div>
+        <div class="hloc">📍 Patong Beach, Phuket</div>
+        <div class="hdesc">Airbnb 精品別墅，位於 Hangout Bar & Cafe 附近，步行可達芭東海灘，鄰近各式餐廳、按摩店與夜生活區，交通極為便利。</div>
+        <div class="hdate-tag">📅 7/15 Check-in &nbsp;→&nbsp; 7/17 Check-out</div>
+      </div>
+    </div>
+
+    <div class="hcard">
+      <div class="himg" style="background-image:url('https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80')">
+        <div class="nights-badge">2 Nights</div>
+      </div>
+      <div class="hbody">
+        <div class="hname">🏛️ 老城區 Villa</div>
+        <div class="hloc">📍 Phuket Old Town</div>
+        <div class="hdesc">Airbnb 精品別墅，位於文青咖啡廳 Tiny Coffee 附近，浸泡在普吉島葡式-中式混血的歷史街區中，彩牆建築與南洋氛圍環繞四周。</div>
+        <div class="hdate-tag">📅 7/17 Check-in &nbsp;→&nbsp; 7/19 Check-out</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ ITINERARY ══ -->
+<section class="sec" id="itinerary">
+  <div class="sec-title"><h2>🗓 詳細行程</h2><div class="rule"></div></div>
+  <div class="days">
+
+    <!-- ── DAY 1 ── -->
+    <div class="dcard">
+      <div class="dimg" style="background-image:url('https://images.unsplash.com/photo-1519452575417-564c1401ecc0?auto=format&fit=crop&w=600&q=80')">
+        <div class="dimg-overlay">
+          <div>
+            <div class="dnum">Day 1</div>
+            <div class="ddate">7月15日（三）</div>
+          </div>
+          <div class="dtheme">🛬 啟程！抵達芭東海灘</div>
+        </div>
+      </div>
+      <div class="dcontent">
+        <ul class="tl">
+          <li class="tl-item">
+            <div class="tl-time">07:55</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>✈️ 桃園機場出發（TG637）</strong>
+              <p>搭乘泰國國際航空飛往曼谷，行李直掛至普吉島，約 3 小時航程</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">10:40</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🔄 曼谷蘇萬納普機場轉機</strong>
+              <p>等候約 1 小時 55 分 → 接續搭乘曼谷航空 PG273，行李已直掛無需提領</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">14:05</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🌴 落地普吉島！辦理入境</strong>
+              <p>出關後前往芭東海灘 Airbnb Villa 辦理 Check-in，安置行李，感受第一口南洋海風</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">下午</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🌊 芭東海灘自由活動</strong>
+              <p>換上泳裝踏上沙灘，或沿 Bangla Road 周邊漫步，逛小店、換泰銖、探索周邊環境</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">傍晚</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🌅 看芭東海灘日落</strong>
+              <p>在海邊迎接普吉島的第一個黃昏，隨後前往晚餐</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="meal-block">
+          <h4>🍽 今日餐點推薦</h4>
+          <div class="mlist">
+            <div class="mitem">
+              <div class="mico">🦞</div>
+              <div class="minfo">
+                <div class="mtype">晚餐推薦 ①</div>
+                <div class="mname">Baan Rim Pa 懸崖泰式餐廳</div>
+                <div class="mdesc">俯瞰安達曼海的知名懸崖餐廳，泰式皇家料理，推薦打拋豬肉、椰汁海鮮湯，第一晚犒賞自己的頂選（建議提前訂位）</div>
+              </div>
+              <span class="mtag tag-th">泰式</span>
+            </div>
+            <div class="mitem">
+              <div class="mico">🦀</div>
+              <div class="minfo">
+                <div class="mtype">晚餐推薦 ②</div>
+                <div class="mname">芭東海灘現烤海鮮攤</div>
+                <div class="mdesc">沿海灘邊走邊挑，現烤蝦、扇貝、魷魚佐泰式甜辣醬，輕鬆感受第一個普吉夜晚氛圍</div>
+              </div>
+              <span class="mtag tag-phuket">普吉限定</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DAY 2 ── -->
+    <div class="dcard">
+      <div class="dimg" style="background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=600&q=80')">
+        <div class="dimg-overlay">
+          <div>
+            <div class="dnum">Day 2</div>
+            <div class="ddate">7月16日（四）</div>
+          </div>
+          <div class="dtheme">⛵ 攀牙灣快艇全日探險</div>
+        </div>
+      </div>
+      <div class="dcontent">
+        <ul class="tl">
+          <li class="tl-item">
+            <div class="tl-time">06:45</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🚌 酒店接送出發</strong>
+              <p>前往 Ao Por 碼頭，建議前晚備好防曬、泳裝、雨衣與相機</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">上午</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🚤 快艇出發攀牙灣</strong>
+              <p>船上提供軟性飲料、小吃與熱帶水果，沿途欣賞壯麗石灰岩海灣</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">上午</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🦇 帕納克島蝙蝠洞 + 鑽石洞穴</strong>
+              <p>探索神祕鐘乳石洞，蝙蝠群穿梭其間，霍伊提布步道感受原始自然</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">上午</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🛶 洪島獨木舟 30 分鐘</strong>
+              <p>划入如房間般靜謐的天然洞穴，感受海水與岩壁交織的神秘空間</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">中午</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🏘️ Koh Panyee 海上吉普賽村 · 午餐</strong>
+              <p>參觀建在海上樁柱的百年漁村，在此享用豐盛海鮮午餐（含於行程內）</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">下午</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🖼️ Khao Khian 古代壁畫</strong>
+              <p>欣賞距今 3,000 年前的史前岩壁畫作，感受時間的深度</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">下午</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🎬 詹姆士龐德島（Koh Tapu）</strong>
+              <p>007 電影《金槍人》取景地，獨特錐形石柱矗立海中，拍美照的絕佳地標</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">下午</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🏖️ 納卡島（Naka Island）海泳放鬆</strong>
+              <p>躺在白沙灘上，入海游泳，享受南島陽光與海水</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">16:30</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🔙 返回 Ao Por 碼頭</strong>
+              <p>接送回酒店，梳洗休息後準備出發晚餐</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">晚間</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🍷 Zuri Restaurant Patong Beach</strong>
+              <p>芭東海灘頂級海景餐廳，Sunset Dining & Cocktails，觀海喝調酒，為精彩一天畫下完美句點</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="meal-block">
+          <h4>🍽 今日餐點</h4>
+          <div class="mlist">
+            <div class="mitem">
+              <div class="mico">☕</div>
+              <div class="minfo">
+                <div class="mtype">早餐（出發前輕食）</div>
+                <div class="mname">酒店早餐 or 便利商店快取</div>
+                <div class="mdesc">出發超早，建議輕食即可；攀牙灣全程船上提供飲料點心水果，行程內含</div>
+              </div>
+            </div>
+            <div class="mitem confirmed">
+              <div class="mico">🦀</div>
+              <div class="minfo">
+                <div class="mtype">午餐</div>
+                <div class="mname">Koh Panyee 海上吉普賽村午餐</div>
+                <div class="mdesc">行程內含，道地泰南海鮮料理，在百年漁村木屋餐廳享用</div>
+              </div>
+              <span class="mtag tag-ok">✅ 已含</span>
+            </div>
+            <div class="mitem confirmed">
+              <div class="mico">🌅</div>
+              <div class="minfo">
+                <div class="mtype">晚餐</div>
+                <div class="mname">Zuri Restaurant Patong Beach</div>
+                <div class="mdesc">芭東海灘夕陽餐廳，海鮮主菜搭配招牌雞尾酒</div>
+              </div>
+              <span class="mtag tag-ok">✅ 已定</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DAY 3 ── -->
+    <div class="dcard">
+      <div class="dimg" style="background-image:url('https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=600&q=80')">
+        <div class="dimg-overlay">
+          <div>
+            <div class="dnum">Day 3</div>
+            <div class="ddate">7月17日（五）</div>
+          </div>
+          <div class="dtheme">🚗 包車南島環遊 + 遷入老城</div>
+        </div>
+      </div>
+      <div class="dcontent">
+        <ul class="tl">
+          <li class="tl-item">
+            <div class="tl-time">09:00</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>☕ Hangout Bar & Cafe（早餐出發點）</strong>
+              <p>住宿旁，西式早午餐搭配手沖咖啡，吃飽後直接出發包車旅程</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">09:30</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🛕 查龍寺（Wat Chalong）</strong>
+              <p>普吉島最重要的佛教聖地，19 世紀建造，金碧輝煌的塔寺群。入廟請以衣物覆蓋手肘與膝蓋</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">11:00</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🐘 Freedom Elephant Reserve 大象體驗</strong>
+              <p>11:00–12:30，陪伴大象洗澡、森林漫步，強調動物友善倫理，是普吉最值得推薦的生態體驗</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">13:15</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🍛 午餐 at KEP Bay</strong>
+              <p>13:15–15:00，臨海景觀餐廳，享用普吉式料理</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">15:20</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🔭 卡倫景觀台（Karon Viewpoint）</strong>
+              <p>三灣展望點，一次俯瞰卡倫灣、卡塔灣、卡塔諾伊三個海灣，是普吉最壯觀的景觀台</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">傍晚</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🌇 神仙半島（Promthep Cape）日落</strong>
+              <p>普吉島最南端，欣賞安達曼海最壯麗的日落。有時間可順遊 Summore Day Cafe，喝杯咖啡眺望大海</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">18:30</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🐸 青蛙夜市（Chillva Market）收尾</strong>
+              <p>普吉老城區知名夜市，小吃攤、服飾、手作，邊逛邊吃。同日辦理老城 Villa Check-in</p>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Map -->
+        <div class="map-wrap">
+          <div class="map-cap">📍 <strong>Day 3 包車路線</strong> &nbsp;Hangout Bar → 查龍寺 → 大象保留區 → KEP → 卡倫景觀台 → 神仙半島 → 青蛙夜市</div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m58!1m12!1m3!1d126482.50545337776!2d98.24610839674068!3d7.834376366337837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m43!3e0!4m5!1s0x30503b006397417d%3A0x574feffa8488a387!2sHangout%20Bar%26cafe%20237%20Soi%20Rat%20Uthit%20200%20Pi%202%2C%20Pa%20Tong%2C%20Kathu%20District%2C%20Phuket%2083150%2C%20Thailand!3m2!1d7.8879306!2d98.295856!4m5!1s0x30502fbb832d2361%3A0x8f6bd319c24a4986!2zV2F0IENoYWxvbmcsIDcwIOC4q-C4oeC4ueC5iOC4l-C4teC5iCA2IENoYW8gRmFoIFRhd2FuIFRvayBSZCwgQ2hhbG9uZywgTXVlYW5nIFBodWtldCBEaXN0cmljdCwgUGh1a2V0IDgzMDAwLCBUaGFpbGFuZA!3m2!1d7.846679999999999!2d98.33683789999999!4m5!1s0x30502f005fd71385%3A0xa8404b7be754fd81!2sFreedom%20Elephant%20Reserve%20Phuket%2C%20888%2C%20Subdistrict%20%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%2C%208%2C%20Chalong%2C%20Mueang%20Phuket%20District%2C%20Chang%20Wat%20Phuket%2083130%2C%20Thailand!3m2!1d7.8571902!2d98.3295438!4m5!1s0x30502faf95d04a41%3A0x9cbff33e3be6b3ed!2sKEP%2C%20Bay%2C%2044%2F1%20Moo%205%2C%20Chalong%2C%20Rawai%2C%20Muang%2C%20Phuket%2083130%2C%20Thailand!3m2!1d7.8195112!2d98.3442039!4m5!1s0x305025fbe9f11075%3A0x28839d11c67aa3af!2sKaron%20Viewpoint%20Phuket%2C%204233%20Karon%2C%20Mueang%20Phuket%20District%2C%20Phuket%2083100%2C%20Thailand!3m2!1d7.797317499999999!2d98.30214869999999!4m5!1s0x305026265d847667%3A0xca60f3c0760a296d!2sPromthep%20Cape%2C%20Rawai%2C%20Mueang%20Phuket%20District%2C%20Phuket%2C%20Thailand!3m2!1d7.7615308!2d98.3062617!4m5!1s0x305031bd4635046d%3A0x56f45a75c3b7bfc1!2sChillva%20Market%2C%20Ratsada%2C%20Mueang%20Phuket%20District%2C%20Phuket%2083000%2C%20Thailand!3m2!1d7.9070421!2d98.3732872!5e0!3m2!1sen!2stw!4v1781110120493!5m2!1sen!2stw"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="meal-block">
+          <h4>🍽 今日餐點</h4>
+          <div class="mlist">
+            <div class="mitem confirmed">
+              <div class="mico">☕</div>
+              <div class="minfo">
+                <div class="mtype">早餐</div>
+                <div class="mname">Hangout Bar & Cafe</div>
+                <div class="mdesc">出發地點即早餐地點，西式早午餐搭配手沖咖啡，9 點前享用後出發</div>
+              </div>
+              <span class="mtag tag-west">西式</span>
+            </div>
+            <div class="mitem confirmed">
+              <div class="mico">🦞</div>
+              <div class="minfo">
+                <div class="mtype">午餐</div>
+                <div class="mname">KEP Bay Restaurant</div>
+                <div class="mdesc">13:15–15:00，海景普吉式料理</div>
+              </div>
+              <span class="mtag tag-ok">✅ 已列</span>
+            </div>
+            <div class="mitem">
+              <div class="mico">🌙</div>
+              <div class="minfo">
+                <div class="mtype">晚餐</div>
+                <div class="mname">青蛙夜市（Chillva Market）掃攤</div>
+                <div class="mdesc">邊逛邊吃，推薦：鳳梨炒飯（在鳳梨殼內盛裝）、烤肉串、泰式奶茶冰杯，必嚐！</div>
+              </div>
+              <span class="mtag tag-phuket">普吉夜市</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DAY 4 ── -->
+    <div class="dcard">
+      <div class="dimg" style="background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80')">
+        <div class="dimg-overlay">
+          <div>
+            <div class="dnum">Day 4</div>
+            <div class="ddate">7月18日（六）</div>
+          </div>
+          <div class="dtheme">👨‍🍳 廚藝教室 + 老城悠遊</div>
+        </div>
+      </div>
+      <div class="dcontent">
+        <ul class="tl">
+          <li class="tl-item">
+            <div class="tl-time">07:30</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🌺 老城早晨，Tiny Coffee 慢慢喝</strong>
+              <p>住宿旁的文青咖啡廳，一杯拿鐵配輕食，感受老城街區慵懶晨間氛圍</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">08:00</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>👨‍🍳 泰式廚藝教室（08:00–12:00）</strong>
+              <p>先至傳統市場採買食材，由主廚帶領學習 4–5 道經典泰式料理，含炒河粉、綠咖哩、冬陰功湯等</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">12:00</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🍲 午餐：享用自己煮的成果！</strong>
+              <p>廚藝教室成品，將自己親手製作的泰菜端上桌，是今日最有成就感的一刻</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">下午</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🏛️ 普吉老城 Sino-Portuguese 建築漫步</strong>
+              <p>Thalang Road、Dibuk Road 色彩繽紛的百年建築，老城牆繪打卡，走入獨立小店、藝廊與手工坊</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">下午</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>☕ 老城咖啡廳下午茶</strong>
+              <p>推薦 Kopitiam by Wilai（娘惹風格）或 China Inn Café，品嚐南洋混血糕點，享受悠閒的普吉午後</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">19:00</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🌃 週末步行夜市（Walking Street）</strong>
+              <p>Thalang Road 週六封街步行夜市，小吃攤一路排開，手工藝品、街頭表演，順手採購伴手禮！</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="meal-block">
+          <h4>🍽 今日餐點</h4>
+          <div class="mlist">
+            <div class="mitem">
+              <div class="mico">☕</div>
+              <div class="minfo">
+                <div class="mtype">早餐 ①</div>
+                <div class="mname">Tiny Coffee</div>
+                <div class="mdesc">住宿旁文青輕食咖啡廳，西式早餐氛圍舒服，為廚藝課暖身</div>
+              </div>
+              <span class="mtag tag-west">西式</span>
+            </div>
+            <div class="mitem">
+              <div class="mico">🍳</div>
+              <div class="minfo">
+                <div class="mtype">早餐 ② 或路邊攤解決</div>
+                <div class="mname">路旁泰式早餐攤（豬肉粥 Khao Tom）</div>
+                <div class="mdesc">道地泰式早餐粥加醃漬小菜，平價份量足，順路嚐嚐老城日常滋味</div>
+              </div>
+              <span class="mtag tag-th">泰式</span>
+            </div>
+            <div class="mitem confirmed">
+              <div class="mico">🍲</div>
+              <div class="minfo">
+                <div class="mtype">午餐</div>
+                <div class="mname">廚藝教室成品</div>
+                <div class="mdesc">親手製作的綠咖哩、炒河粉、冬陰功湯等，是今日最難忘的一餐</div>
+              </div>
+              <span class="mtag tag-ok">✅ 已含</span>
+            </div>
+            <div class="mitem confirmed">
+              <div class="mico">🌙</div>
+              <div class="minfo">
+                <div class="mtype">晚餐</div>
+                <div class="mname">週末步行夜市 Walking Street</div>
+                <div class="mdesc">邊走邊吃，推薦芒果糯米飯、香蕉煎餅 Roti、海南雞飯、冰椰奶，最後一個採買夜！</div>
+              </div>
+              <span class="mtag tag-ok">✅ 已列</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DAY 5 ── -->
+    <div class="dcard">
+      <div class="dimg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80')">
+        <div class="dimg-overlay">
+          <div>
+            <div class="dnum">Day 5</div>
+            <div class="ddate">7月19日（日）</div>
+          </div>
+          <div class="dtheme">🏠 泰捨不得，美美回家</div>
+        </div>
+      </div>
+      <div class="dcontent">
+        <ul class="tl">
+          <li class="tl-item">
+            <div class="tl-time">早晨</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🌺 最後一頓早餐</strong>
+              <p>在老城區悠閒享用最後的普吉早餐，好好跟這座島道別</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">10:30</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🛫 抵達普吉國際機場</strong>
+              <p>辦理 Check-out 後出發，建議 10:30 前到機場辦理登機手續</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">13:00</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>✈️ 普吉 → 曼谷（TG208）</strong>
+              <p>帶著曬成蜜色的皮膚與滿滿戰利品，踏上歸途</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">14:35</div>
+            <div class="tl-dot"></div>
+            <div class="tl-text">
+              <strong>🔄 曼谷蘇萬納普機場轉機</strong>
+              <p>等候 2 小時 40 分，行李直掛至台灣，接續 TG636</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">17:15</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>✈️ 曼谷 → 台灣（TG636）</strong>
+              <p>約 3 小時 55 分航程，帶著所有記憶飛回台灣</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-time">22:10</div>
+            <div class="tl-dot hi"></div>
+            <div class="tl-text">
+              <strong>🏠 平安抵達台灣！</strong>
+              <p>桃園機場落地，普吉島之旅完美落幕 ✨ 下次再來！</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="meal-block">
+          <h4>🍽 今日餐點</h4>
+          <div class="mlist">
+            <div class="mitem">
+              <div class="mico">🌺</div>
+              <div class="minfo">
+                <div class="mtype">早餐（最後一頓）</div>
+                <div class="mname">Kopitiam by Wilai 娘惹早餐</div>
+                <div class="mdesc">普吉老城必訪，融合福建、娘惹文化，推薦福建鹹粥（Baba Porridge）加娘惹糕點，留下最南洋的最後味覺記憶。記得前一晚確認開門時間！</div>
+              </div>
+              <span class="mtag tag-phuket">普吉限定</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /days -->
+</section>
+
+<!-- ══ MUST EAT ══ -->
+<section class="sec sec-alt" id="eat">
+  <div class="sec-title"><h2>🍜 必吃美食 & 小吃</h2><div class="rule"></div></div>
+  <div class="icon-grid">
+    <div class="ic"><div class="em">🥭</div><div><div class="iname">芒果糯米飯</div><div class="idesc">Khao Niao Mamuang，泰式甜點天花板，椰汁糯米配熟透金黃芒果，夜市必點頭號</div></div></div>
+    <div class="ic"><div class="em">🍜</div><div><div class="iname">炒河粉 Pad Thai</div><div class="idesc">泰式街頭招牌，豆芽花生蝦仁，擠上萊姆汁，酸甜鹹三重滋味，路邊攤現炒最香</div></div></div>
+    <div class="ic"><div class="em">🍍</div><div><div class="iname">鳳梨炒飯</div><div class="idesc">盛在鳳梨殼內的普吉特色料理，甜鹹交錯，視覺超好拍，餐廳必點一盤</div></div></div>
+    <div class="ic"><div class="em">🍗</div><div><div class="iname">海南雞飯</div><div class="idesc">老城區招牌的中泰混血料理，滑嫩雞肉配薑黃香飯，淋上薑蓉醬，老城尋味首選</div></div></div>
+    <div class="ic"><div class="em">🥥</div><div><div class="iname">椰子冰淇淋</div><div class="idesc">盛在椰子殼裡，加糯米花生，清涼消暑，每個夜市攤位都有，熱天必吃</div></div></div>
+    <div class="ic"><div class="em">🫓</div><div><div class="iname">香蕉煎餅 Roti</div><div class="idesc">現做現煎薄餅包香蕉，淋煉乳或巧克力醬，泰國最受愛的街頭甜點之一</div></div></div>
+    <div class="ic"><div class="em">🍵</div><div><div class="iname">泰式奶茶 Thai Tea</div><div class="idesc">橘紅色濃郁錫蘭茶加煉乳與冰塊，香甜厚實，大杯帶走邊逛邊喝</div></div></div>
+    <div class="ic"><div class="em">🍢</div><div><div class="iname">烤肉串 Satay</div><div class="idesc">香料醃漬後炭烤，搭配花生醬與小黃瓜，夜市隨手一串，雞豬都鮮嫩</div></div></div>
+    <div class="ic"><div class="em">🍲</div><div><div class="iname">冬陰功湯 Tom Yum</div><div class="idesc">酸辣蝦湯，香茅南薑檸檬葉香氣撲鼻，是泰式靈魂湯，要辣要酸告知廚師</div></div></div>
+    <div class="ic"><div class="em">🦐</div><div><div class="iname">現烤海鮮拼盤</div><div class="idesc">普吉海灘旁現烤蝦、扇貝、魚，佐泰式辣醬，食材新鮮到不行，配啤酒絕配</div></div></div>
+    <div class="ic"><div class="em">🧋</div><div><div class="iname">現榨熱帶果汁</div><div class="idesc">芒果、木瓜、百香果、西瓜，現打現喝，炎熱午後一杯解暑，甜度自選</div></div></div>
+    <div class="ic"><div class="em">🍮</div><div><div class="iname">娘惹糕點 Kuih</div><div class="idesc">老城特有福建-馬來混血糕，色彩繽紛，椰奶清香甜，老城咖啡廳下午茶最配</div></div></div>
+  </div>
+</section>
+
+<!-- ══ MUST BUY ══ -->
+<section class="sec" id="buy">
+  <div class="sec-title"><h2>🛍 必買伴手禮 & 小物</h2><div class="rule"></div></div>
+  <div class="icon-grid">
+    <div class="ic"><div class="em">🐘</div><div><div class="iname">大象圖案棉麻袋</div><div class="idesc">各式大象圖騰帆布袋與托特包，輕便好攜帶，夜市通通有，CP 值超高</div></div></div>
+    <div class="ic"><div class="em">🧴</div><div><div class="iname">泰式天然香皂</div><div class="idesc">香茅、茉莉花、薑黃等草本香皂，外包裝精美可作禮品，超市與市集皆有</div></div></div>
+    <div class="ic"><div class="em">🌶️</div><div><div class="iname">泰式香料 & 咖哩醬包</div><div class="idesc">綠咖哩、紅咖哩、打拋醬料理包，回台灣自煮泰菜，廚藝教室後更有感</div></div></div>
+    <div class="ic"><div class="em">🥭</div><div><div class="iname">乾燥芒果 & 腰果零食</div><div class="idesc">泰國芒果乾甜而不膩，腰果多種口味，超市大包裝分送親友超划算</div></div></div>
+    <div class="ic"><div class="em">🏺</div><div><div class="iname">老城彩繪陶瓷 & 磁磚</div><div class="idesc">普吉老城葡式風格彩繪磁磚，精緻小巧可裝飾，老城手工坊獨有</div></div></div>
+    <div class="ic"><div class="em">🪬</div><div><div class="iname">泰式佛牌 & 護身符</div><div class="idesc">查龍寺附近及夜市皆有販售，各種款式，帶回台灣保平安兼紀念</div></div></div>
+    <div class="ic"><div class="em">🫙</div><div><div class="iname">椰子油護膚品</div><div class="idesc">冷壓初榨椰子油，護膚、護髮、食用皆可，泰國天然產品質優且實惠</div></div></div>
+    <div class="ic"><div class="em">🧣</div><div><div class="iname">泰絲圍巾 & 輕薄布料</div><div class="idesc">泰絲色彩鮮豔光澤獨特，也可當入廟覆蓋圍巾，一物多用，老城區有精品店</div></div></div>
+    <div class="ic"><div class="em">🍵</div><div><div class="iname">蝶豆花茶 & 泰國茶葉</div><div class="idesc">蝶豆花茶泡出夢幻藍紫色，視覺美口感好，超市有多種包裝，分送親友人見人愛</div></div></div>
+    <div class="ic"><div class="em">🐯</div><div><div class="iname">虎標萬金油</div><div class="idesc">泰版老字號痠痛藥膏、除蚊膏，比台灣便宜，旅途中也可應急備用</div></div></div>
+  </div>
+</section>
+
+<!-- ══ TIPS ══ -->
+<section class="sec sec-alt" id="tips">
+  <div class="sec-title"><h2>📌 行前叮嚀</h2><div class="rule"></div></div>
+  <div class="tips-grid">
+    <div class="tip">
+      <h4>🛂 入境文件</h4>
+      <ul>
+        <li>抵達前 <strong>3 日內</strong>線上填寫 TDAC 泰國數位入境卡</li>
+        <li>護照效期至少 6 個月以上</li>
+        <li>台灣護照免簽入泰，最多停留 30 天</li>
+      </ul>
+    </div>
+    <div class="tip">
+      <h4>🌧️ 天氣 & 穿著</h4>
+      <ul>
+        <li>7 月為雨季，建議攜帶輕便雨衣或折疊傘</li>
+        <li>氣溫 28–35°C，穿著輕薄透氣為主</li>
+        <li>進入寺廟需覆蓋手肘與膝蓋，可帶薄圍巾備用</li>
+      </ul>
+    </div>
+    <div class="tip">
+      <h4>☀️ 防曬 & 健康</h4>
+      <ul>
+        <li>跳島與海灘行程請攜帶 SPF 50+ 防曬，勤補擦</li>
+        <li>腸胃藥、防蚊液、暈車藥務必帶齊</li>
+        <li>飲用瓶裝礦泉水，避免生飲自來水</li>
+      </ul>
+    </div>
+    <div class="tip">
+      <h4>💱 金錢 & 支付</h4>
+      <ul>
+        <li>泰銖（THB）為主，建議備少量現金逛夜市</li>
+        <li>市區多數餐廳可刷卡，超市也支援 QR Pay</li>
+        <li>機場匯率較差，建議在市區找信譽好的兌換所</li>
+      </ul>
+    </div>
+    <div class="tip">
+      <h4>📡 通訊 & 導航</h4>
+      <ul>
+        <li>建議出發前購買泰國 SIM 或國際 eSIM</li>
+        <li>機場有 DTAC、True Move 可現場購買</li>
+        <li>Google Maps 離線地圖建議提前下載，跳島前先截圖景點</li>
+      </ul>
+    </div>
+    <div class="tip">
+      <h4>🚕 交通</h4>
+      <ul>
+        <li>普吉計程車多為議價制，<strong>強烈建議使用 Grab App</strong></li>
+        <li>Day 3 包車行程已安排，其餘日均可 Grab 叫車</li>
+        <li>雨季路況較滑，建議避免自行租機車</li>
+      </ul>
+    </div>
+    <div class="tip">
+      <h4>🐘 活動注意</h4>
+      <ul>
+        <li>大象體驗選擇道德友善機構（Freedom Elephant Reserve）</li>
+        <li>跳島全程注意防曬及暈船藥準備</li>
+        <li>廚藝教室若有飲食禁忌請事先告知</li>
+      </ul>
+    </div>
+    <div class="tip">
+      <h4>📦 行李建議</h4>
+      <ul>
+        <li>托運 23kg + 手提 7kg，注意回程伴手禮重量</li>
+        <li>防水袋建議帶一個，跳島行程保護手機</li>
+        <li>拖鞋、泳裝、沙灘巾不可少，可在當地購買便宜又好看</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-title">🌴 Phuket 2026</div>
+  <p>July 15–19 · 5 Days 4 Nights · ทุกเส้นทางนำไปสู่ทะเล</p>
+  <div class="sub">每條路，都通往海。</div>
+</footer>
+
+</body>
+</html>
